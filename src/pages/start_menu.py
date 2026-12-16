@@ -3,17 +3,23 @@ from components.button import create_game_button
 from components.card import Card
 from config import PURPLE, PINK, TEXT_PRIMARY
 
-def continue_btn_onclick():
-    print('continue')
-def back_btn_onclick():
-    print('back')
 
 
 
 
-def StartMenuPage(page: ft.Page): 
-    page_width = page.width
-    is_mobile = page_width < 600
+def StartMenuPage(page: ft.Page, navigate): 
+    selected_difficulty = "Easy"
+
+    def on_difficulty_change(level_name):
+        nonlocal selected_difficulty
+        selected_difficulty = level_name
+
+    def continue_btn_onclick(e):
+        navigate("/game", level=selected_difficulty)
+
+    def back_btn_onclick(e):
+        navigate("/")
+
 
     continue_button = create_game_button(
         text="CONTINUE",
@@ -52,7 +58,7 @@ def StartMenuPage(page: ft.Page):
             ),
         )
 
-    card_section = Card()
+    card_section = Card(on_level_change=on_difficulty_change)
     page_content = ft.Container(
         expand=True,
         content=ft.Column(
@@ -115,8 +121,8 @@ def StartMenuPage(page: ft.Page):
     
 
 
-    def update_layout(width):
-        is_mobile = width < 600
+    def update_layout(e=None):
+        is_mobile = page.width < 600
         Logo.size = 28 if is_mobile else 40
         card_section.expand = 10 if is_mobile else 4
         page_content.update()

@@ -2,16 +2,17 @@ import flet as ft
 from components.button import create_game_button, floating_animation
 from config import PURPLE, TEXT_PRIMARY, PINK, DANGER
 
-def start_btn_onclick():
-    print('Start')
-def settings_btn_onclick():
-    print('Settings')
-def exit_btn_onclick():
-    print('Exit')
 
 
 
-def HomePage(page):    
+def HomePage(page :ft.Page, navigate):    
+    def start_btn_onclick(e):
+        page.navigate("/difficulty")
+    def settings_btn_onclick():
+        print('Settings')
+    def exit_btn_onclick():
+        print('Exit')
+
     start_button = create_game_button(
         text="START GAME",
         icon=ft.Icons.PLAY_ARROW,
@@ -83,10 +84,9 @@ def HomePage(page):
     page.run_task(floating_animation, settings_button, False, 0.02)
     page.run_task(floating_animation, exit_button, True, 0.02)
 
-    def update_layout(width):
-        is_mobile = width < 600
+    def update_layout(e=None):
+        is_mobile = page.width < 600
         Logo.size = 28 if is_mobile else 40
         page_content.update()
 
     return page_content, update_layout
-    

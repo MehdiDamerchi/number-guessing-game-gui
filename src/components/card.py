@@ -5,8 +5,9 @@ from config import DIFFICULTIES
 
 
 
-def Card():
+def Card(on_level_change):
     selected_level = "Easy"
+
     cards = {}
     for level in DIFFICULTIES.items():
         cards[level[0]] = DifficultyCard(
@@ -18,8 +19,9 @@ def Card():
         
     def select_level(level_name):
         nonlocal selected_level
-
         selected_level = level_name
+        on_level_change(level_name)
+
         for name, card in cards.items():
             arr: ft.Icon = card.controls[-1]
             card = card.controls[0]
