@@ -1,6 +1,6 @@
 import flet as ft 
 
-from config import SUCCESS
+from config import SUCCESS, CYAN, ROSE
 
 def Keypad(bg_color, text_color, add_number, process_guess, remove_number):    
     def create_number_button(number, bg_color, text_color):
@@ -16,12 +16,18 @@ def Keypad(bg_color, text_color, add_number, process_guess, remove_number):
                     bgcolor=bg_color,
                     color=text_color,
                     shape=ft.RoundedRectangleBorder(radius=12),
-                    padding=ft.Padding.symmetric(vertical=40)
+                    padding=ft.Padding.symmetric(vertical=40),
                 ),
-                
                 on_click=lambda e: add_number(number),
             ),
             expand=True,
+            border_radius=12,
+            shadow=ft.BoxShadow(
+                blur_radius=5,
+                spread_radius=0,
+                color=CYAN,
+                offset=ft.Offset(0, 0),
+            ),
         )
 
     keypad = ft.Container(
@@ -60,9 +66,16 @@ def Keypad(bg_color, text_color, add_number, process_guess, remove_number):
                                     icon_color=SUCCESS,
                                     padding=ft.Padding.symmetric(vertical=40),
                                     shape=ft.RoundedRectangleBorder(radius=12),
-                                )
+                                ),
                             ),
                             expand=True,
+                            border_radius=12,
+                            shadow=ft.BoxShadow(
+                                blur_radius=5,
+                                spread_radius=0,
+                                color=SUCCESS,
+                                offset=ft.Offset(0, 0),
+                            ),
                         ),
                         create_number_button(0, bg_color, text_color),
                         ft.Container(
@@ -75,9 +88,16 @@ def Keypad(bg_color, text_color, add_number, process_guess, remove_number):
                                     icon_color=text_color,
                                     padding=ft.Padding.symmetric(vertical=40),
                                     shape=ft.RoundedRectangleBorder(radius=12),
-                                )
+                                ),
                             ),
                             expand=True,
+                            border_radius=12,
+                            shadow=ft.BoxShadow(
+                                blur_radius=5,
+                                spread_radius=0,
+                                color=ROSE,
+                                offset=ft.Offset(0, 0),
+                            ),
                         ),
                     ],
                     spacing=10,
