@@ -1,14 +1,12 @@
 import flet as ft
 from components.button import create_game_button
-from components.card import Card
-from config import PURPLE, PINK, TEXT_PRIMARY
+from components.level_section import Card
+from config import PURPLE, PINK, TEXT_PRIMARY, EASY
 
 
 
-
-
-def StartMenuPage(page: ft.Page, navigate): 
-    selected_difficulty = "Easy"
+def DifficultyPage(page: ft.Page, navigate, m_level=EASY): 
+    selected_difficulty = m_level
 
     def on_difficulty_change(level_name):
         nonlocal selected_difficulty

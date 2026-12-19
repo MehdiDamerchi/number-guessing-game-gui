@@ -1,17 +1,21 @@
-
 import flet as ft
 
-from pages.home import HomePage
-from pages.start_menu import StartMenuPage
-from pages.gamepage import GamePage
+from components.footer import Footer
+from pages.start_page import StartPage
+from pages.difficulty_page import DifficultyPage
+from pages.game_page import GamePage
+from pages.game_result_page import GameResultPage
 
+
+from config import BG
 
 def setup_navigation(page: ft.Page):
 
     ROUTE_BUILDERS = {
-        "/": HomePage,
-        "/difficulty": StartMenuPage,
+        "/": StartPage,
+        "/difficulty": DifficultyPage,
         "/game": GamePage,
+        "/result": GameResultPage,
     }
 
     view_cache = {}
@@ -38,6 +42,8 @@ def setup_navigation(page: ft.Page):
             route=route,
             controls=[content],
             padding=0,
+            bottom_appbar=Footer(),
+            bgcolor=BG
         )
 
         resize_handlers[route] = update_layout

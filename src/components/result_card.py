@@ -1,12 +1,12 @@
 import flet as ft
 
 from components.difficulty_card import DifficultyCard
-from config import DIFFICULTIES
+from config import DIFFICULTIES, EASY
 
 
 
-def Card(on_level_change):
-    selected_level = "Easy"
+def ResultCard(on_level_change):
+    selected_level = EASY
 
     cards = {}
     for level in DIFFICULTIES.items():

@@ -42,7 +42,8 @@ def create_game_button(
                         shape=ft.BeveledRectangleBorder(radius=17),
                         text_style=ft.TextStyle(size=text_size),
                         padding=ft.Padding.symmetric(vertical=20, horizontal=40),
-                        alignment=ft.Alignment.CENTER
+                        alignment=ft.Alignment.CENTER,
+                        icon_size=30
                     ),
                     on_click=on_click
                 ),

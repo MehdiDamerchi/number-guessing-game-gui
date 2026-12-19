@@ -1,17 +1,13 @@
 import flet as ft
 from components.button import create_game_button, floating_animation
-from config import PURPLE, TEXT_PRIMARY, PINK, DANGER
+from config import PURPLE, TEXT_PRIMARY, PINK, DANGER, EASY
 
-
-
-
-def HomePage(page :ft.Page, navigate):    
+def StartPage(page :ft.Page, navigate):    
     def start_btn_onclick(e):
-        page.navigate("/difficulty")
-    def settings_btn_onclick():
-        print('Settings')
-    def exit_btn_onclick():
-        print('Exit')
+        navigate("/difficulty", m_level=EASY)
+    
+    async def exit_btn_onclick():
+        await page.window.destroy()
 
     start_button = create_game_button(
         text="START GAME",
@@ -20,13 +16,7 @@ def HomePage(page :ft.Page, navigate):
         color=PURPLE,
         on_click=start_btn_onclick
     )
-    settings_button = create_game_button(
-        text="SETTINGS",
-        icon=ft.Icons.SETTINGS,
-        text_color=TEXT_PRIMARY,
-        color=PINK,
-        on_click=settings_btn_onclick
-    )
+
     exit_button = create_game_button(
         text="EXIT",
         icon=ft.Icons.EXIT_TO_APP,
@@ -68,7 +58,6 @@ def HomePage(page :ft.Page, navigate):
                         ft.Column(
                             controls=[
                                 start_button,
-                                settings_button,
                                 exit_button
                             ],
                             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
@@ -81,8 +70,7 @@ def HomePage(page :ft.Page, navigate):
             )
     
     page.run_task(floating_animation, start_button, True, 0.02)
-    page.run_task(floating_animation, settings_button, False, 0.02)
-    page.run_task(floating_animation, exit_button, True, 0.02)
+    page.run_task(floating_animation, exit_button, False, 0.02)
 
     def update_layout(e=None):
         is_mobile = page.width < 600

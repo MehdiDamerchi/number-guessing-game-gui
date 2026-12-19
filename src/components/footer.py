@@ -6,9 +6,6 @@ def Footer():
                 bgcolor=BG,
                 height=50,
                 padding=0,
-                elevation=8,
-                shadow_color=PURPLE,
-
                 content=ft.Container(
                     height=50,
                     alignment=ft.Alignment.CENTER,
@@ -28,7 +25,8 @@ def Footer():
                             ),
                         ],
                         alignment=ft.MainAxisAlignment.CENTER,
-                        spacing=1
+                        spacing=1,
+                        
                     )
                 ),
             )

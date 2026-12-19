@@ -31,7 +31,7 @@ BUTTON_RADIUS = 14
 DIFFICULTIES = {
     "Easy" : {
         "range": (0, 10),
-        "limits": 3,
+        "attempts": 3,
         "base_score": 100,
         "color": "#0891B2",
         "selected_color": "#22D3EE",
@@ -41,7 +41,7 @@ DIFFICULTIES = {
     },
     "Medium" : {
         "range": (0, 100),
-        "limits": 6,
+        "attempts": 6,
         "base_score": 300,
         "color": "#9333EA",
         "selected_color": "#C084FC",
@@ -51,8 +51,8 @@ DIFFICULTIES = {
     },
     "Hard" : {
         "range": (0, 500),
-        "limits": 8,
-        "base_score": 1450,
+        "attempts": 8,
+        "base_score": 500,
         "color": "#FB7185",
         "selected_color": "#FDA4AF",
         "description": "Only for brave players",
@@ -60,3 +60,22 @@ DIFFICULTIES = {
         "icon_color" : "#FFE4E6",
     },
 }
+
+WIN, LOSE, QUIT, PLAYING = "won", "lost", "quit", "playing"
+LOW, HIGH = "low", "high"
+LOSE_SCORE = -40
+QUIT_SCORE = -50
+
+EASY = "Easy"
+MEDIUM = "Medium"
+HARD = "Hard"
+
+LOW_HINTS_TEXT = {
+    "main": "Too Low!",
+    "secondary": "Try a bigger number",
+} 
+HIGH_HINTS_TEXT = {
+    "main": "Too High!",
+    "secondary": "Try a smaller number",
+}
+WIN_MSG = "افرین درست حدس زدی"

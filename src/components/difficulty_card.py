@@ -64,7 +64,7 @@ def DifficultyCard(level, is_selected, on_select):
                                                     ),
                                                     ft.Container(
                                                         content=ft.Text(
-                                                            str(level['range'][0]) + '-' + str(level['range'][1]),
+                                                            str(level['attempts']),
                                                             weight=ft.FontWeight.BOLD,
                                                             color=TEXT_DARK
                                                         ),
