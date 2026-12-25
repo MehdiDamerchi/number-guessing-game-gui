@@ -18,13 +18,13 @@
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="assets/home.png" width="800" alt="Number Guessing Game Main Menu">
+  <img src="src/assets/home.png" width="800" alt="Number Guessing Game Main Menu">
   <br>
   <em>Main Menu</em>
 </p>
 
 <p align="center">
-  <img src="assets/gameplay.png" width="800" alt="Number Guessing Game Gameplay">
+  <img src="src/assets/gameplay.png" width="800" alt="Number Guessing Game Gameplay">
   <br>
   <em>Gameplay Screen</em>
 </p>
